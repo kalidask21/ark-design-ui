@@ -1,0 +1,9 @@
+<!-- @dsCard group="Forms" height=90 -->
+<div id="root" style="padding:24px;font-family:var(--font-sans);color:var(--foreground)"></div>
+<script>
+const UI = window.ShadcnUI; const h = React.createElement;
+function Demo(){ const {Slider}=UI;
+  return h('div',{style:{display:'grid',gap:20,maxWidth:360}},h(Slider,{defaultValue:50,'aria-label':'Volume'}),h(Slider,{defaultValue:25,step:5,'aria-label':'Step'}));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>

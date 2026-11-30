@@ -1,0 +1,12 @@
+<!-- @dsCard group="Layout" height=240 -->
+<div id="root" style="padding:24px;font-family:var(--font-sans);color:var(--foreground)"></div>
+<script>
+const UI = window.ShadcnUI; const h = React.createElement;
+function Demo(){ const {Accordion,AccordionItem,AccordionTrigger,AccordionContent}=UI;
+  return h(Accordion,{type:'single',collapsible:true,defaultValue:'item-1',style:{maxWidth:480}},
+    h(AccordionItem,{value:'item-1'},h(AccordionTrigger,null,'Is it accessible?'),h(AccordionContent,null,'Yes. It adheres to the WAI-ARIA design pattern.')),
+    h(AccordionItem,{value:'item-2'},h(AccordionTrigger,null,'Is it styled?'),h(AccordionContent,null,'Yes. It comes with default styles that match the other components.')),
+    h(AccordionItem,{value:'item-3'},h(AccordionTrigger,null,'Is it animated?'),h(AccordionContent,null,'Yes. It\'s animated by default, but you can disable it if you prefer.')));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>

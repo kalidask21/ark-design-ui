@@ -1,0 +1,14 @@
+<!-- @dsCard group="Layout" height=300 -->
+<div id="root" style="padding:24px;font-family:var(--font-sans);color:var(--foreground)"></div>
+<script>
+const UI = window.ShadcnUI; const h = React.createElement;
+function Demo(){ const {Table,TableHeader,TableBody,TableFooter,TableRow,TableHead,TableCell,TableCaption}=UI;
+  const rows=[['INV001','Paid','Credit Card','$250.00'],['INV002','Pending','PayPal','$150.00'],['INV003','Unpaid','Bank Transfer','$350.00'],['INV004','Paid','Credit Card','$450.00']];
+  const right={textAlign:'right'};
+  return h(Table,null,h(TableCaption,null,'A list of your recent invoices.'),
+    h(TableHeader,null,h(TableRow,null,h(TableHead,{style:{width:100}},'Invoice'),h(TableHead,null,'Status'),h(TableHead,null,'Method'),h(TableHead,{style:right},'Amount'))),
+    h(TableBody,null,rows.map(r=>h(TableRow,{key:r[0]},h(TableCell,{style:{fontWeight:500}},r[0]),h(TableCell,null,r[1]),h(TableCell,null,r[2]),h(TableCell,{style:right},r[3])))),
+    h(TableFooter,null,h(TableRow,null,h(TableCell,{colSpan:3},'Total'),h(TableCell,{style:right},'$1,200.00'))));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>

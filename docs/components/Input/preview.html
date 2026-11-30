@@ -1,0 +1,12 @@
+<!-- @dsCard group="Forms" height=150 -->
+<div id="root" style="padding:24px;font-family:var(--font-sans);color:var(--foreground)"></div>
+<script>
+const UI = window.ShadcnUI; const h = React.createElement;
+function Demo(){ const {Input,Label}=UI;
+  return h('div',{style:{display:'grid',gap:16,maxWidth:360}},
+    h('div',{style:{display:'grid',gap:8}},h(Label,{htmlFor:'email'},'Email'),h(Input,{id:'email',type:'email',placeholder:'m@example.com'})),
+    h(Input,{placeholder:'Invalid','aria-invalid':true,defaultValue:'not-an-email'}),
+    h(Input,{placeholder:'Disabled',disabled:true}));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>

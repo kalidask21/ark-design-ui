@@ -1,0 +1,14 @@
+<!-- @dsCard group="Overlays" height=300 -->
+<div id="root" style="padding:24px;font-family:var(--font-sans);color:var(--foreground)"></div>
+<script>
+const UI = window.ShadcnUI; const h = React.createElement;
+function Demo(){ const {Dialog,DialogTrigger,DialogContent,DialogHeader,DialogTitle,DialogDescription,DialogFooter,DialogClose,Button,Input,Label}=UI;
+  return h(Dialog,{defaultOpen:true},
+    h(DialogTrigger,null,h(Button,{variant:'outline'},'Edit Profile')),
+    h(DialogContent,{style:{maxWidth:425}},
+      h(DialogHeader,null,h(DialogTitle,null,'Edit profile'),h(DialogDescription,null,'Make changes to your profile here. Click save when you\'re done.')),
+      h('div',{style:{display:'grid',gap:8}},h(Label,{htmlFor:'dn'},'Name'),h(Input,{id:'dn',defaultValue:'Pedro Duarte'})),
+      h(DialogFooter,null,h(DialogClose,null,h(Button,{variant:'outline'},'Cancel')),h(Button,null,'Save changes'))));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>

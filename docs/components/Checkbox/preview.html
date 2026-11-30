@@ -1,0 +1,13 @@
+<!-- @dsCard group="Forms" height=130 -->
+<div id="root" style="padding:24px;font-family:var(--font-sans);color:var(--foreground)"></div>
+<script>
+const UI = window.ShadcnUI; const h = React.createElement;
+function Demo(){ const {Checkbox,Label}=UI;
+  const item=(id,label,props)=>h('div',{style:{display:'flex',alignItems:'center',gap:12}},h(Checkbox,Object.assign({id},props)),h(Label,{htmlFor:id},label));
+  return h('div',{style:{display:'grid',gap:14}},
+    item('c1','Accept terms and conditions',{defaultChecked:true}),
+    item('c2','Enable notifications',{}),
+    item('c3','Disabled',{disabled:true}));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>

@@ -1,0 +1,12 @@
+<!-- @dsCard group="Actions" height=140 -->
+<div id="root" style="padding:24px;font-family:var(--font-sans);color:var(--foreground)"></div>
+<script>
+const UI = window.ShadcnUI; const h = React.createElement;
+function Demo(){ const {Button}=UI;
+  const row=(...k)=>h('div',{style:{display:'flex',gap:12,flexWrap:'wrap',alignItems:'center',marginBottom:12}},...k);
+  return h('div',null,
+    row(h(Button,null,'Button'),h(Button,{variant:'secondary'},'Secondary'),h(Button,{variant:'outline'},'Outline'),h(Button,{variant:'ghost'},'Ghost'),h(Button,{variant:'destructive'},'Destructive'),h(Button,{variant:'link'},'Link')),
+    row(h(Button,{size:'sm'},'Small'),h(Button,null,'Default'),h(Button,{size:'lg'},'Large'),h(Button,{size:'icon',variant:'outline','aria-label':'Next'},h(UI.Icon,{name:'chevronRight'})),h(Button,{disabled:true},'Disabled')));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>

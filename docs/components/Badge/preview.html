@@ -1,0 +1,9 @@
+<!-- @dsCard group="Data display" height=80 -->
+<div id="root" style="padding:24px;font-family:var(--font-sans);color:var(--foreground)"></div>
+<script>
+const UI = window.ShadcnUI; const h = React.createElement;
+function Demo(){ const {Badge}=UI;
+  return h('div',{style:{display:'flex',gap:8,flexWrap:'wrap'}},h(Badge,null,'Badge'),h(Badge,{variant:'secondary'},'Secondary'),h(Badge,{variant:'destructive'},'Destructive'),h(Badge,{variant:'outline'},'Outline'));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>

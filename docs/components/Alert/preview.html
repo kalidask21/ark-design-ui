@@ -1,0 +1,11 @@
+<!-- @dsCard group="Feedback" height=200 -->
+<div id="root" style="padding:24px;font-family:var(--font-sans);color:var(--foreground)"></div>
+<script>
+const UI = window.ShadcnUI; const h = React.createElement;
+function Demo(){ const {Alert,AlertTitle,AlertDescription,Icon}=UI;
+  return h('div',{style:{display:'grid',gap:16,maxWidth:520}},
+    h(Alert,null,h(Icon,{name:'info'}),h(AlertTitle,null,'Heads up!'),h(AlertDescription,null,'You can add components to your app using the cli.')),
+    h(Alert,{variant:'destructive'},h(Icon,{name:'circleAlert'}),h(AlertTitle,null,'Unable to process your payment.'),h(AlertDescription,null,'Please verify your billing information and try again.')));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>

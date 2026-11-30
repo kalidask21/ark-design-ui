@@ -1,0 +1,12 @@
+<!-- @dsCard group="Navigation" height=170 -->
+<div id="root" style="padding:24px;font-family:var(--font-sans);color:var(--foreground)"></div>
+<script>
+const UI = window.ShadcnUI; const h = React.createElement;
+function Demo(){ const {Tabs,TabsList,TabsTrigger,TabsContent,Card,CardHeader,CardTitle,CardDescription}=UI;
+  return h(Tabs,{defaultValue:'account',style:{maxWidth:400}},
+    h(TabsList,null,h(TabsTrigger,{value:'account'},'Account'),h(TabsTrigger,{value:'password'},'Password')),
+    h(TabsContent,{value:'account'},h('p',{style:{margin:'8px 0 0',fontSize:14,color:'var(--muted-foreground)'}},'Make changes to your account here. Click save when you\'re done.')),
+    h(TabsContent,{value:'password'},h('p',{style:{margin:'8px 0 0',fontSize:14,color:'var(--muted-foreground)'}},'Change your password here. After saving, you\'ll be logged out.')));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>

@@ -1,0 +1,12 @@
+<!-- @dsCard group="Layout" height=300 -->
+<div id="root" style="padding:24px;font-family:var(--font-sans);color:var(--foreground)"></div>
+<script>
+const UI = window.ShadcnUI; const h = React.createElement;
+function Demo(){ const {Card,CardHeader,CardTitle,CardDescription,CardAction,CardContent,CardFooter,Button,Input,Label}=UI;
+  return h(Card,{style:{maxWidth:380}},
+    h(CardHeader,null,h(CardTitle,null,'Login to your account'),h(CardDescription,null,'Enter your email below to login to your account'),h(CardAction,null,h(Button,{variant:'link'},'Sign Up'))),
+    h(CardContent,null,h('div',{style:{display:'grid',gap:8}},h(Label,{htmlFor:'ce'},'Email'),h(Input,{id:'ce',placeholder:'m@example.com'}))),
+    h(CardFooter,{style:{flexDirection:'column'}},h(Button,{style:{width:'100%'}},'Login'),h(Button,{variant:'outline',style:{width:'100%'}},'Login with Google')));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>

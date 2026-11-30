@@ -1,0 +1,9 @@
+<!-- @dsCard group="Forms" height=80 -->
+<div id="root" style="padding:24px;font-family:var(--font-sans);color:var(--foreground)"></div>
+<script>
+const UI = window.ShadcnUI; const h = React.createElement;
+function Demo(){ const {Label,Checkbox}=UI;
+  return h('div',{style:{display:'flex',alignItems:'center',gap:8}},h(Checkbox,{id:'terms'}),h(Label,{htmlFor:'terms'},'Accept terms and conditions'));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
