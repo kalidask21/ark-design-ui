@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ark Design UI — component gallery</title>
+<title>ark-design-ui — component gallery</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../tokens/tokens.css">
@@ -19,18 +19,18 @@
   .demo header { display: flex; align-items: center; gap: 12px; }
   .demo h2 { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.025em; margin: 0; }
   .demo p { color: var(--muted-foreground); font-size: 14px; margin: 4px 0 12px; }
-  .stage { border: 1px solid var(--border); border-radius: var(--radius-xl); position: relative; overflow: hidden; }
+  .stage { border: 1px solid var(--border); border-radius: var(--radius-xl); position: relative; overflow: hidden; padding: 24px; }
 </style>
 </head>
 <body>
 <main>
   <div class="top">
-    <div><h1>Ark Design UI</h1><p class="lead">shadcn/ui new-york · neutral — tokens and React components.</p></div>
+    <div><h1>ark-design-ui</h1><p class="lead">shadcn/ui new-york · neutral — tokens and React components.</p></div>
     <button class="ui-btn ui-btn--outline ui-btn--size-sm" id="theme">Toggle theme</button>
   </div>
   <section class="demo"><header><h2>Button</h2><span class="ui-badge ui-badge--outline">Actions</span></header><p></p>
 <div class="stage" style="min-height:140px;"><div id="demo-0"></div></div>
-<script>(function(){const UI = window.ShadcnUI; const h = React.createElement;
+<script>(function(){const UI = window.ArkUI; const h = React.createElement;
 function Demo(){ const {Button}=UI;
   const row=(...k)=>h('div',{style:{display:'flex',gap:12,flexWrap:'wrap',alignItems:'center',marginBottom:12}},...k);
   return h('div',null,
@@ -40,7 +40,7 @@ function Demo(){ const {Button}=UI;
 ReactDOM.createRoot(document.getElementById('demo-0')).render(h(Demo));
 })();</script></section><section class="demo"><header><h2>Toggle</h2><span class="ui-badge ui-badge--outline">Actions</span></header><p></p>
 <div class="stage" style="min-height:96px;"><div id="demo-1"></div></div>
-<script>(function(){const UI = window.ShadcnUI; const h = React.createElement;
+<script>(function(){const UI = window.ArkUI; const h = React.createElement;
 function Demo(){ const {Toggle}=UI;
   return h('div',{style:{display:'flex',gap:8,alignItems:'center'}},
     h(Toggle,{'aria-label':'Bold',defaultPressed:true},h('b',null,'B')),
@@ -52,7 +52,7 @@ function Demo(){ const {Toggle}=UI;
 ReactDOM.createRoot(document.getElementById('demo-1')).render(h(Demo));
 })();</script></section><section class="demo"><header><h2>Input</h2><span class="ui-badge ui-badge--outline">Forms</span></header><p></p>
 <div class="stage" style="min-height:150px;"><div id="demo-2"></div></div>
-<script>(function(){const UI = window.ShadcnUI; const h = React.createElement;
+<script>(function(){const UI = window.ArkUI; const h = React.createElement;
 function Demo(){ const {Input,Label}=UI;
   return h('div',{style:{display:'grid',gap:16,maxWidth:360}},
     h('div',{style:{display:'grid',gap:8}},h(Label,{htmlFor:'email'},'Email'),h(Input,{id:'email',type:'email',placeholder:'m@example.com'})),
@@ -62,7 +62,7 @@ function Demo(){ const {Input,Label}=UI;
 ReactDOM.createRoot(document.getElementById('demo-2')).render(h(Demo));
 })();</script></section><section class="demo"><header><h2>Textarea</h2><span class="ui-badge ui-badge--outline">Forms</span></header><p></p>
 <div class="stage" style="min-height:140px;"><div id="demo-3"></div></div>
-<script>(function(){const UI = window.ShadcnUI; const h = React.createElement;
+<script>(function(){const UI = window.ArkUI; const h = React.createElement;
 function Demo(){ const {Textarea,Label}=UI;
   return h('div',{style:{display:'grid',gap:8,maxWidth:420}},
     h(Label,{htmlFor:'msg'},'Your message'),
@@ -72,14 +72,14 @@ function Demo(){ const {Textarea,Label}=UI;
 ReactDOM.createRoot(document.getElementById('demo-3')).render(h(Demo));
 })();</script></section><section class="demo"><header><h2>Label</h2><span class="ui-badge ui-badge--outline">Forms</span></header><p></p>
 <div class="stage" style="min-height:80px;"><div id="demo-4"></div></div>
-<script>(function(){const UI = window.ShadcnUI; const h = React.createElement;
+<script>(function(){const UI = window.ArkUI; const h = React.createElement;
 function Demo(){ const {Label,Checkbox}=UI;
   return h('div',{style:{display:'flex',alignItems:'center',gap:8}},h(Checkbox,{id:'terms'}),h(Label,{htmlFor:'terms'},'Accept terms and conditions'));
 }
 ReactDOM.createRoot(document.getElementById('demo-4')).render(h(Demo));
 })();</script></section><section class="demo"><header><h2>Checkbox</h2><span class="ui-badge ui-badge--outline">Forms</span></header><p></p>
 <div class="stage" style="min-height:130px;"><div id="demo-5"></div></div>
-<script>(function(){const UI = window.ShadcnUI; const h = React.createElement;
+<script>(function(){const UI = window.ArkUI; const h = React.createElement;
 function Demo(){ const {Checkbox,Label}=UI;
   const item=(id,label,props)=>h('div',{style:{display:'flex',alignItems:'center',gap:12}},h(Checkbox,Object.assign({id},props)),h(Label,{htmlFor:id},label));
   return h('div',{style:{display:'grid',gap:14}},
@@ -90,7 +90,7 @@ function Demo(){ const {Checkbox,Label}=UI;
 ReactDOM.createRoot(document.getElementById('demo-5')).render(h(Demo));
 })();</script></section><section class="demo"><header><h2>Switch</h2><span class="ui-badge ui-badge--outline">Forms</span></header><p></p>
 <div class="stage" style="min-height:96px;"><div id="demo-6"></div></div>
-<script>(function(){const UI = window.ShadcnUI; const h = React.createElement;
+<script>(function(){const UI = window.ArkUI; const h = React.createElement;
 function Demo(){ const {Switch,Label}=UI;
   return h('div',{style:{display:'grid',gap:14}},
     h('div',{style:{display:'flex',alignItems:'center',gap:8}},h(Switch,{id:'air',defaultChecked:true}),h(Label,{htmlFor:'air'},'Airplane mode')),
@@ -99,7 +99,7 @@ function Demo(){ const {Switch,Label}=UI;
 ReactDOM.createRoot(document.getElementById('demo-6')).render(h(Demo));
 })();</script></section><section class="demo"><header><h2>RadioGroup</h2><span class="ui-badge ui-badge--outline">Forms</span></header><p></p>
 <div class="stage" style="min-height:140px;"><div id="demo-7"></div></div>
-<script>(function(){const UI = window.ShadcnUI; const h = React.createElement;
+<script>(function(){const UI = window.ArkUI; const h = React.createElement;
 function Demo(){ const {RadioGroup,RadioGroupItem,Label}=UI;
   const item=(v,l)=>h('div',{style:{display:'flex',alignItems:'center',gap:12}},h(RadioGroupItem,{value:v,id:'r-'+v}),h(Label,{htmlFor:'r-'+v},l));
   return h(RadioGroup,{defaultValue:'comfortable'},item('default','Default'),item('comfortable','Comfortable'),item('compact','Compact'));
@@ -107,7 +107,7 @@ function Demo(){ const {RadioGroup,RadioGroupItem,Label}=UI;
 ReactDOM.createRoot(document.getElementById('demo-7')).render(h(Demo));
 })();</script></section><section class="demo"><header><h2>Select</h2><span class="ui-badge ui-badge--outline">Forms</span></header><p></p>
 <div class="stage" style="min-height:110px;"><div id="demo-8"></div></div>
-<script>(function(){const UI = window.ShadcnUI; const h = React.createElement;
+<script>(function(){const UI = window.ArkUI; const h = React.createElement;
 function Demo(){ const {Select}=UI;
   return h('div',{style:{display:'flex',gap:12,flexWrap:'wrap'}},
     h(Select,{placeholder:'Select a fruit','aria-label':'Fruit'},h('option',{value:'apple'},'Apple'),h('option',{value:'banana'},'Banana'),h('option',{value:'blueberry'},'Blueberry'),h('option',{value:'grapes'},'Grapes')),
@@ -116,14 +116,14 @@ function Demo(){ const {Select}=UI;
 ReactDOM.createRoot(document.getElementById('demo-8')).render(h(Demo));
 })();</script></section><section class="demo"><header><h2>Slider</h2><span class="ui-badge ui-badge--outline">Forms</span></header><p></p>
 <div class="stage" style="min-height:90px;"><div id="demo-9"></div></div>
-<script>(function(){const UI = window.ShadcnUI; const h = React.createElement;
+<script>(function(){const UI = window.ArkUI; const h = React.createElement;
 function Demo(){ const {Slider}=UI;
   return h('div',{style:{display:'grid',gap:20,maxWidth:360}},h(Slider,{defaultValue:50,'aria-label':'Volume'}),h(Slider,{defaultValue:25,step:5,'aria-label':'Step'}));
 }
 ReactDOM.createRoot(document.getElementById('demo-9')).render(h(Demo));
 })();</script></section><section class="demo"><header><h2>Tabs</h2><span class="ui-badge ui-badge--outline">Navigation</span></header><p></p>
 <div class="stage" style="min-height:170px;"><div id="demo-10"></div></div>
-<script>(function(){const UI = window.ShadcnUI; const h = React.createElement;
+<script>(function(){const UI = window.ArkUI; const h = React.createElement;
 function Demo(){ const {Tabs,TabsList,TabsTrigger,TabsContent,Card,CardHeader,CardTitle,CardDescription}=UI;
   return h(Tabs,{defaultValue:'account',style:{maxWidth:400}},
     h(TabsList,null,h(TabsTrigger,{value:'account'},'Account'),h(TabsTrigger,{value:'password'},'Password')),
@@ -133,7 +133,7 @@ function Demo(){ const {Tabs,TabsList,TabsTrigger,TabsContent,Card,CardHeader,Ca
 ReactDOM.createRoot(document.getElementById('demo-10')).render(h(Demo));
 })();</script></section><section class="demo"><header><h2>Breadcrumb</h2><span class="ui-badge ui-badge--outline">Navigation</span></header><p></p>
 <div class="stage" style="min-height:70px;"><div id="demo-11"></div></div>
-<script>(function(){const UI = window.ShadcnUI; const h = React.createElement;
+<script>(function(){const UI = window.ArkUI; const h = React.createElement;
 function Demo(){ const {Breadcrumb,BreadcrumbList,BreadcrumbItem,BreadcrumbLink,BreadcrumbPage,BreadcrumbSeparator}=UI;
   return h(Breadcrumb,null,h(BreadcrumbList,null,
     h(BreadcrumbItem,null,h(BreadcrumbLink,{href:'#'},'Home')),h(BreadcrumbSeparator),
@@ -143,7 +143,7 @@ function Demo(){ const {Breadcrumb,BreadcrumbList,BreadcrumbItem,BreadcrumbLink,
 ReactDOM.createRoot(document.getElementById('demo-11')).render(h(Demo));
 })();</script></section><section class="demo"><header><h2>Card</h2><span class="ui-badge ui-badge--outline">Layout</span></header><p></p>
 <div class="stage" style="min-height:300px;"><div id="demo-12"></div></div>
-<script>(function(){const UI = window.ShadcnUI; const h = React.createElement;
+<script>(function(){const UI = window.ArkUI; const h = React.createElement;
 function Demo(){ const {Card,CardHeader,CardTitle,CardDescription,CardAction,CardContent,CardFooter,Button,Input,Label}=UI;
   return h(Card,{style:{maxWidth:380}},
     h(CardHeader,null,h(CardTitle,null,'Login to your account'),h(CardDescription,null,'Enter your email below to login to your account'),h(CardAction,null,h(Button,{variant:'link'},'Sign Up'))),
@@ -153,7 +153,7 @@ function Demo(){ const {Card,CardHeader,CardTitle,CardDescription,CardAction,Car
 ReactDOM.createRoot(document.getElementById('demo-12')).render(h(Demo));
 })();</script></section><section class="demo"><header><h2>Accordion</h2><span class="ui-badge ui-badge--outline">Layout</span></header><p></p>
 <div class="stage" style="min-height:240px;"><div id="demo-13"></div></div>
-<script>(function(){const UI = window.ShadcnUI; const h = React.createElement;
+<script>(function(){const UI = window.ArkUI; const h = React.createElement;
 function Demo(){ const {Accordion,AccordionItem,AccordionTrigger,AccordionContent}=UI;
   return h(Accordion,{type:'single',collapsible:true,defaultValue:'item-1',style:{maxWidth:480}},
     h(AccordionItem,{value:'item-1'},h(AccordionTrigger,null,'Is it accessible?'),h(AccordionContent,null,'Yes. It adheres to the WAI-ARIA design pattern.')),
@@ -163,7 +163,7 @@ function Demo(){ const {Accordion,AccordionItem,AccordionTrigger,AccordionConten
 ReactDOM.createRoot(document.getElementById('demo-13')).render(h(Demo));
 })();</script></section><section class="demo"><header><h2>Separator</h2><span class="ui-badge ui-badge--outline">Layout</span></header><p></p>
 <div class="stage" style="min-height:130px;"><div id="demo-14"></div></div>
-<script>(function(){const UI = window.ShadcnUI; const h = React.createElement;
+<script>(function(){const UI = window.ArkUI; const h = React.createElement;
 function Demo(){ const {Separator}=UI;
   return h('div',{style:{maxWidth:360}},
     h('div',{style:{fontSize:14,fontWeight:500,lineHeight:1}},'Radix Primitives'),
@@ -174,7 +174,7 @@ function Demo(){ const {Separator}=UI;
 ReactDOM.createRoot(document.getElementById('demo-14')).render(h(Demo));
 })();</script></section><section class="demo"><header><h2>Table</h2><span class="ui-badge ui-badge--outline">Layout</span></header><p></p>
 <div class="stage" style="min-height:300px;"><div id="demo-15"></div></div>
-<script>(function(){const UI = window.ShadcnUI; const h = React.createElement;
+<script>(function(){const UI = window.ArkUI; const h = React.createElement;
 function Demo(){ const {Table,TableHeader,TableBody,TableFooter,TableRow,TableHead,TableCell,TableCaption}=UI;
   const rows=[['INV001','Paid','Credit Card','$250.00'],['INV002','Pending','PayPal','$150.00'],['INV003','Unpaid','Bank Transfer','$350.00'],['INV004','Paid','Credit Card','$450.00']];
   const right={textAlign:'right'};
@@ -186,7 +186,7 @@ function Demo(){ const {Table,TableHeader,TableBody,TableFooter,TableRow,TableHe
 ReactDOM.createRoot(document.getElementById('demo-15')).render(h(Demo));
 })();</script></section><section class="demo"><header><h2>Alert</h2><span class="ui-badge ui-badge--outline">Feedback</span></header><p></p>
 <div class="stage" style="min-height:200px;"><div id="demo-16"></div></div>
-<script>(function(){const UI = window.ShadcnUI; const h = React.createElement;
+<script>(function(){const UI = window.ArkUI; const h = React.createElement;
 function Demo(){ const {Alert,AlertTitle,AlertDescription,Icon}=UI;
   return h('div',{style:{display:'grid',gap:16,maxWidth:520}},
     h(Alert,null,h(Icon,{name:'info'}),h(AlertTitle,null,'Heads up!'),h(AlertDescription,null,'You can add components to your app using the cli.')),
@@ -195,7 +195,7 @@ function Demo(){ const {Alert,AlertTitle,AlertDescription,Icon}=UI;
 ReactDOM.createRoot(document.getElementById('demo-16')).render(h(Demo));
 })();</script></section><section class="demo"><header><h2>Progress</h2><span class="ui-badge ui-badge--outline">Feedback</span></header><p></p>
 <div class="stage" style="min-height:80px;"><div id="demo-17"></div></div>
-<script>(function(){const UI = window.ShadcnUI; const h = React.createElement;
+<script>(function(){const UI = window.ArkUI; const h = React.createElement;
 function Demo(){ const {Progress}=UI;
   const [v,setV]=React.useState(13);
   React.useEffect(()=>{const t=setTimeout(()=>setV(66),500);return()=>clearTimeout(t)},[]);
@@ -204,7 +204,7 @@ function Demo(){ const {Progress}=UI;
 ReactDOM.createRoot(document.getElementById('demo-17')).render(h(Demo));
 })();</script></section><section class="demo"><header><h2>Skeleton</h2><span class="ui-badge ui-badge--outline">Feedback</span></header><p></p>
 <div class="stage" style="min-height:110px;"><div id="demo-18"></div></div>
-<script>(function(){const UI = window.ShadcnUI; const h = React.createElement;
+<script>(function(){const UI = window.ArkUI; const h = React.createElement;
 function Demo(){ const {Skeleton}=UI;
   return h('div',{style:{display:'flex',alignItems:'center',gap:16}},
     h(Skeleton,{style:{width:48,height:48,borderRadius:9999}}),
@@ -213,7 +213,7 @@ function Demo(){ const {Skeleton}=UI;
 ReactDOM.createRoot(document.getElementById('demo-18')).render(h(Demo));
 })();</script></section><section class="demo"><header><h2>Tooltip</h2><span class="ui-badge ui-badge--outline">Overlays</span></header><p></p>
 <div class="stage" style="min-height:110px;"><div id="demo-19"></div></div>
-<script>(function(){const UI = window.ShadcnUI; const h = React.createElement;
+<script>(function(){const UI = window.ArkUI; const h = React.createElement;
 function Demo(){ const {Tooltip,TooltipTrigger,TooltipContent,Button}=UI;
   return h('div',{style:{paddingTop:36,display:'flex',gap:12}},
     h(Tooltip,{defaultOpen:true},h(TooltipTrigger,null,h(Button,{variant:'outline'},'Hover')),h(TooltipContent,null,'Add to library')));
@@ -221,7 +221,7 @@ function Demo(){ const {Tooltip,TooltipTrigger,TooltipContent,Button}=UI;
 ReactDOM.createRoot(document.getElementById('demo-19')).render(h(Demo));
 })();</script></section><section class="demo"><header><h2>Dialog</h2><span class="ui-badge ui-badge--outline">Overlays</span></header><p></p>
 <div class="stage" style="min-height:300px;transform:translateZ(0);"><div id="demo-20"></div></div>
-<script>(function(){const UI = window.ShadcnUI; const h = React.createElement;
+<script>(function(){const UI = window.ArkUI; const h = React.createElement;
 function Demo(){ const {Dialog,DialogTrigger,DialogContent,DialogHeader,DialogTitle,DialogDescription,DialogFooter,DialogClose,Button,Input,Label}=UI;
   return h(Dialog,{defaultOpen:true},
     h(DialogTrigger,null,h(Button,{variant:'outline'},'Edit Profile')),
@@ -233,14 +233,14 @@ function Demo(){ const {Dialog,DialogTrigger,DialogContent,DialogHeader,DialogTi
 ReactDOM.createRoot(document.getElementById('demo-20')).render(h(Demo));
 })();</script></section><section class="demo"><header><h2>Badge</h2><span class="ui-badge ui-badge--outline">Data display</span></header><p></p>
 <div class="stage" style="min-height:80px;"><div id="demo-21"></div></div>
-<script>(function(){const UI = window.ShadcnUI; const h = React.createElement;
+<script>(function(){const UI = window.ArkUI; const h = React.createElement;
 function Demo(){ const {Badge}=UI;
   return h('div',{style:{display:'flex',gap:8,flexWrap:'wrap'}},h(Badge,null,'Badge'),h(Badge,{variant:'secondary'},'Secondary'),h(Badge,{variant:'destructive'},'Destructive'),h(Badge,{variant:'outline'},'Outline'));
 }
 ReactDOM.createRoot(document.getElementById('demo-21')).render(h(Demo));
 })();</script></section><section class="demo"><header><h2>Avatar</h2><span class="ui-badge ui-badge--outline">Data display</span></header><p></p>
 <div class="stage" style="min-height:90px;"><div id="demo-22"></div></div>
-<script>(function(){const UI = window.ShadcnUI; const h = React.createElement;
+<script>(function(){const UI = window.ArkUI; const h = React.createElement;
 function Demo(){ const {Avatar,AvatarImage,AvatarFallback}=UI;
   return h('div',{style:{display:'flex',gap:16,alignItems:'center'}},
     h(Avatar,{size:'sm'},h(AvatarFallback,null,'JD')),
@@ -250,7 +250,7 @@ function Demo(){ const {Avatar,AvatarImage,AvatarFallback}=UI;
 ReactDOM.createRoot(document.getElementById('demo-22')).render(h(Demo));
 })();</script></section><section class="demo"><header><h2>Kbd</h2><span class="ui-badge ui-badge--outline">Data display</span></header><p></p>
 <div class="stage" style="min-height:70px;"><div id="demo-23"></div></div>
-<script>(function(){const UI = window.ShadcnUI; const h = React.createElement;
+<script>(function(){const UI = window.ArkUI; const h = React.createElement;
 function Demo(){ const {Kbd,KbdGroup}=UI;
   return h('div',{style:{display:'flex',gap:16,alignItems:'center',fontSize:14,color:'var(--muted-foreground)'}},
     h(KbdGroup,null,h(Kbd,null,'⌘'),h(Kbd,null,'K')),

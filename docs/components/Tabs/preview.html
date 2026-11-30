@@ -1,7 +1,7 @@
 <!-- @dsCard group="Navigation" height=170 -->
 <div id="root" style="padding:24px;font-family:var(--font-sans);color:var(--foreground)"></div>
 <script>
-const UI = window.ShadcnUI; const h = React.createElement;
+const UI = window.ArkUI; const h = React.createElement;
 function Demo(){ const {Tabs,TabsList,TabsTrigger,TabsContent,Card,CardHeader,CardTitle,CardDescription}=UI;
   return h(Tabs,{defaultValue:'account',style:{maxWidth:400}},
     h(TabsList,null,h(TabsTrigger,{value:'account'},'Account'),h(TabsTrigger,{value:'password'},'Password')),

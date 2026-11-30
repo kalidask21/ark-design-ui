@@ -1,4 +1,4 @@
-/* Ark Design UI — generated from tokens/tokens.json. Dark: data-theme="dark" or .dark */
+/* ark-design-ui — generated from tokens/tokens.json. Dark: data-theme="dark" or .dark */
 
 :root, [data-theme="light"] {
   --background: oklch(1 0 0);

@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"ShadcnUI","components":[{"name":"Button"},{"name":"Toggle"},{"name":"Input"},{"name":"Textarea"},{"name":"Label"},{"name":"Checkbox"},{"name":"Switch"},{"name":"RadioGroup"},{"name":"Select"},{"name":"Slider"},{"name":"Tabs"},{"name":"Breadcrumb"},{"name":"Card"},{"name":"Accordion"},{"name":"Separator"},{"name":"Table"},{"name":"Alert"},{"name":"Progress"},{"name":"Skeleton"},{"name":"Tooltip"},{"name":"Dialog"},{"name":"Badge"},{"name":"Avatar"},{"name":"Kbd"}]} */
+/* @ds-bundle: {"format":4,"namespace":"ArkUI","components":[{"name":"Button"},{"name":"Toggle"},{"name":"Input"},{"name":"Textarea"},{"name":"Label"},{"name":"Checkbox"},{"name":"Switch"},{"name":"RadioGroup"},{"name":"Select"},{"name":"Slider"},{"name":"Tabs"},{"name":"Breadcrumb"},{"name":"Card"},{"name":"Accordion"},{"name":"Separator"},{"name":"Table"},{"name":"Alert"},{"name":"Progress"},{"name":"Skeleton"},{"name":"Tooltip"},{"name":"Dialog"},{"name":"Badge"},{"name":"Avatar"},{"name":"Kbd"}]} */
 (function () {
   "use strict";
   var React = window.React;
@@ -319,7 +319,7 @@
   var Kbd = simple("kbd", "ui-kbd");
   var KbdGroup = simple("span", "ui-kbd-group");
 
-  window.ShadcnUI = {
+  window.ArkUI = {
     cn: cn, Icon: Icon,
     Button: Button, Badge: Badge,
     Card: Card, CardHeader: CardHeader, CardTitle: CardTitle, CardDescription: CardDescription, CardAction: CardAction, CardContent: CardContent, CardFooter: CardFooter,
@@ -336,5 +336,5 @@
     Breadcrumb: Breadcrumb, BreadcrumbList: BreadcrumbList, BreadcrumbItem: BreadcrumbItem, BreadcrumbLink: BreadcrumbLink, BreadcrumbPage: BreadcrumbPage, BreadcrumbSeparator: BreadcrumbSeparator,
     Kbd: Kbd, KbdGroup: KbdGroup
   };
+  window.ShadcnUI = window.ArkUI; // backwards-compatible alias
 })();
-window.ArkUI = window.ShadcnUI;

@@ -1,4 +1,4 @@
-// shadcn/ui — component types (documentation). Global: window.ShadcnUI
+// ark-design-ui — component types (documentation). Global: window.ArkUI
 import type * as React from "react";
 
 type Div = React.HTMLAttributes<HTMLDivElement>;

@@ -1,13 +1,13 @@
-# shadcn/ui
+# ark-design-ui
 
-Beautifully plain, accessible components you copy into your app and own. This system documents shadcn/ui's **new-york** style on the **neutral** base color (Tailwind v4, OKLCH variables), with 24 components rebuilt as a dependency-free React bundle so every preview here is live.
+Beautifully plain, accessible components you copy into your app and own. ark-design-ui is built on shadcn/ui's **new-york** style on the **neutral** base color (Tailwind v4, OKLCH variables), with 24 components rebuilt as a dependency-free React bundle so every preview here is live. Source: github.com/kalidask21/ark-design-ui.
 
 > Not a component library you install — a set of open-code components. The value is in the defaults: semantic color pairs, one radius, quiet shadows, a visible focus ring.
 
 ## How to use this system
 
 - **Tokens** are the CSS variables shadcn writes into `globals.css`. Names match one-to-one (`--background`, `--primary`, `--muted-foreground`, `--radius-lg` …), so anything built here ports straight into a Tailwind project (`bg-primary`, `text-muted-foreground`, `rounded-lg`).
-- **Components** live on `window.ShadcnUI` (React 18). Load `tokens.css`, `components/bundle.css`, React, then `components/bundle.js`. Each component's card lists its props and parts.
+- **Components** live on `window.ArkUI` (React 18; `window.ShadcnUI` is kept as an alias). Load `tokens.css`, `components/bundle.css`, React, then `components/bundle.js`. Each component's card lists its props and parts.
 - **Themes**: `light` and `dark`. Switch with `data-theme="dark"` on `<html>` (shadcn's equivalent is the `.dark` class).
 - In a real Next.js/Vite project, use the shadcn CLI (`npx shadcn@latest add button`) and treat this system as the visual spec.
 
@@ -66,7 +66,7 @@ Every surface token has a matching `-foreground` token. Use them as pairs, never
 - **Lucide** (`lucide-react`), the shadcn default: 24px grid, 2px stroke, round caps, `currentColor`.
 - Rendered at 16px inside controls (`size-4`), 14px in breadcrumbs, 12px in badges. Icons inherit text color; muted icons use `muted-foreground`.
 - Icon-only buttons use `size="icon"` and must have an `aria-label`.
-- The bundle exposes `ShadcnUI.Icon` with the few glyphs the components need (check, chevron-down, chevron-right, x, circle-alert, info); use `lucide-react` for everything else.
+- The bundle exposes `ArkUI.Icon` with the few glyphs the components need (check, chevron-down, chevron-right, x, circle-alert, info); use `lucide-react` for everything else.
 
 ## Components
 
@@ -76,4 +76,4 @@ Actions: Button, Toggle · Forms: Input, Textarea, Label, Checkbox, Switch, Radi
 
 ## Assets
 
-shadcn/ui has no product logo in this system; nothing was copied. Use plain type ("shadcn/ui") where a mark is needed.
+ark-design-ui has no logo yet. Use the name in plain type ("ark-design-ui", lowercase, Geist semibold) where a mark is needed.

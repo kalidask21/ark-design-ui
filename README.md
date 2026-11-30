@@ -1,4 +1,6 @@
-# Ark Design UI
+# ark-design-ui
+
+![ark-design-ui component gallery](docs/preview.png)
 
 Design tokens and React components based on [shadcn/ui](https://ui.shadcn.com) — **new-york** style, **neutral** base color, Tailwind v4 OKLCH variables — packaged so they run anywhere, with or without Tailwind.
 
@@ -13,7 +15,7 @@ tokens/
   tokens.json        source of truth (colors per theme, type, spacing, radius, shadow)
   tokens.css         compiled CSS variables — :root (light) and [data-theme="dark"] / .dark
 src/
-  ark-ui.js          UMD-style script → window.ArkUI (alias window.ShadcnUI)
+  ark-ui.js          classic script → window.ArkUI (alias window.ShadcnUI)
   ark-ui.css         component styles (ui-* classes), reads tokens.css variables
   index.d.ts         prop types
 docs/
@@ -52,11 +54,10 @@ npx shadcn@latest init
 npx shadcn@latest add button card dialog
 ```
 
-## Gallery
+## Live preview
 
-```bash
-npm run gallery   # then open http://localhost:3000/docs/
-```
+- **Locally:** `npm run gallery`, then open http://localhost:3000/docs/
+- **GitHub Pages:** Settings → Pages → Deploy from branch `main`, folder `/ (root)`. The gallery is then at `https://kalidask21.github.io/ark-design-ui/docs/` (the root page redirects there).
 
 ## Differences from upstream shadcn/ui
 

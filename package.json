@@ -1,7 +1,7 @@
 {
   "name": "ark-design-ui",
   "version": "0.1.0",
-  "description": "Ark Design UI — shadcn/ui (new-york, neutral) design tokens and React components",
+  "description": "ark-design-ui — shadcn/ui (new-york, neutral) design tokens and React components",
   "license": "MIT",
   "main": "src/ark-ui.js",
   "types": "src/index.d.ts",
