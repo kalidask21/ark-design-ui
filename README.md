@@ -11,27 +11,41 @@ Design tokens and React components based on [shadcn/ui](https://ui.shadcn.com) �
 ## Repository layout
 
 ```
-tokens/
-  tokens.json        source of truth (colors per theme, type, spacing, radius, shadow)
-  tokens.css         compiled CSS variables — :root (light) and [data-theme="dark"] / .dark
-src/
-  ark-ui.js          classic script → window.ArkUI (alias window.ShadcnUI)
-  ark-ui.css         component styles (ui-* classes), reads tokens.css variables
-  index.d.ts         prop types
+packages/
+  core/       @kalidask/ark-core      framework-free logic: mergeProps, focus helpers, layer stack, store
+  headless/   @kalidask/ark-headless  unstyled accessible React primitives (see its README)
+  ui/         @kalidask/ark-ui        styled components; legacy/ holds the current window.ArkUI bundle
+  tokens/     @kalidask/ark-tokens    tokens.json + tokens.css (light/dark)
 docs/
-  index.html         live component gallery with a theme toggle
-  design-guidelines.md  color pairs, type, shape, states, iconography, content rules
-  components/<Name>/README.md + preview.html
+  index.html  live component gallery with a theme toggle
+  design-guidelines.md, components/<Name>/
 ```
+
+## Develop
+
+```bash
+pnpm install
+pnpm test        # Vitest + Testing Library + axe
+pnpm typecheck
+pnpm build       # ESM + CJS + .d.ts for core and headless
+```
+
+## Roadmap
+
+1. **Phase 0–1 (done):** monorepo, core utilities, headless primitives: Slot/asChild, Portal, Presence, FocusScope, DismissableLayer, RovingFocus.
+2. **Phase 2:** headless Dialog, Popover, Tooltip, Menu, real Select, Combobox, multi-thumb Slider, Tabs, Accordion, Toast.
+3. **Phase 3:** screen patterns: `useResource`/`AsyncView`, `useDataView`, `await confirm()` overlay manager, `Adaptive` dialog/sheet, `Field`, command registry.
+4. **Phase 4:** rebuild the 24 styled components on the headless layer.
+5. **Phase 5:** keyboard tests per component, visual snapshots, Changesets publishing.
 
 ## Quick start (plain HTML)
 
 ```html
-<link rel="stylesheet" href="tokens/tokens.css">
-<link rel="stylesheet" href="src/ark-ui.css">
+<link rel="stylesheet" href="packages/tokens/tokens.css">
+<link rel="stylesheet" href="packages/ui/legacy/ark-ui.css">
 <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
-<script src="src/ark-ui.js"></script>
+<script src="packages/ui/legacy/ark-ui.js"></script>
 <div id="app"></div>
 <script>
   const { Card, CardHeader, CardTitle, CardContent, Button } = window.ArkUI;
@@ -47,7 +61,7 @@ Dark mode: set `data-theme="dark"` on `<html>` (the `.dark` class also works for
 
 ## Using the tokens in a Tailwind / shadcn project
 
-`tokens/tokens.css` uses the same variable names as shadcn's `globals.css` (`--background`, `--primary`, `--muted-foreground`, `--radius` …). Paste it over your `:root` / `.dark` blocks, or keep using the shadcn CLI components and treat this repo as the visual spec:
+`packages/tokens/tokens.css` uses the same variable names as shadcn's `globals.css` (`--background`, `--primary`, `--muted-foreground`, `--radius` …). Paste it over your `:root` / `.dark` blocks, or keep using the shadcn CLI components and treat this repo as the visual spec:
 
 ```bash
 npx shadcn@latest init

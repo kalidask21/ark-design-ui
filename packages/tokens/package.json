@@ -1,0 +1,8 @@
+{
+  "name": "@kalidask/ark-tokens",
+  "version": "0.1.0",
+  "description": "ark-design-ui design tokens (shadcn new-york neutral) as JSON and CSS variables",
+  "license": "MIT",
+  "files": ["tokens.json", "tokens.css"],
+  "exports": { "./tokens.json": "./tokens.json", "./tokens.css": "./tokens.css" }
+}

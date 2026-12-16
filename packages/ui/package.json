@@ -1,0 +1,10 @@
+{
+  "name": "@kalidask/ark-ui",
+  "version": "0.1.0",
+  "description": "ark-design-ui styled components. Phase 4 rebuilds them on @kalidask/ark-headless; legacy/ holds the current window.ArkUI bundle.",
+  "license": "MIT",
+  "files": ["legacy"],
+  "main": "legacy/ark-ui.js",
+  "types": "legacy/index.d.ts",
+  "style": "legacy/ark-ui.css"
+}

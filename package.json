@@ -1,12 +1,30 @@
 {
   "name": "ark-design-ui",
-  "version": "0.1.0",
-  "description": "ark-design-ui — shadcn/ui (new-york, neutral) design tokens and React components",
+  "private": true,
+  "version": "0.0.0",
+  "description": "ark-design-ui \u2014 headless React primitives, a shadcn-based skin and design tokens",
   "license": "MIT",
-  "main": "src/ark-ui.js",
-  "types": "src/index.d.ts",
-  "style": "src/ark-ui.css",
-  "files": ["src", "tokens", "docs"],
-  "peerDependencies": { "react": ">=18", "react-dom": ">=18" },
-  "scripts": { "gallery": "npx serve ." }
+  "scripts": {
+    "build": "pnpm -r --filter ./packages/** build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json",
+    "playground": "pnpm --filter playground dev",
+    "gallery": "npx serve ."
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "6.6.3",
+    "@testing-library/react": "16.1.0",
+    "@testing-library/user-event": "14.5.2",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "axe-core": "4.10.2",
+    "jsdom": "25.0.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tsup": "8.3.5",
+    "typescript": "5.6.3",
+    "vitest": "2.1.8"
+  },
+  "type": "module"
 }

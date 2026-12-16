@@ -1,0 +1,22 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "types": [
+      "vitest/globals"
+    ],
+    "paths": {
+      "@kalidask/ark-core": [
+        "./packages/core/src/index.ts"
+      ],
+      "@kalidask/ark-headless": [
+        "./packages/headless/src/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "packages/core/src",
+    "packages/headless/src",
+    "vitest.setup.ts",
+    "apps/playground/src"
+  ]
+}
