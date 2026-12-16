@@ -24,3 +24,19 @@ export {
   type Direction,
 } from "./primitives/roving-focus";
 export { VisuallyHidden } from "./primitives/visually-hidden";
+
+export { useMediaQuery, useScrollState, useInView, usePersistentState, useBodyScrollLock, useHoverIntent, type ScrollState } from "./utils/browser-hooks";
+export {
+  Sheet,
+  SheetRoot,
+  SheetTrigger,
+  SheetPortal,
+  SheetOverlay,
+  SheetContent,
+  SheetTitle,
+  SheetDescription,
+  SheetClose,
+  useSheetContext,
+  type SheetRootProps,
+  type SheetContentProps,
+} from "./components/sheet";

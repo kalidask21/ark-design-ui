@@ -7,7 +7,7 @@ import { Slot } from "./slot";
  * for your own component without losing behaviour.
  */
 const NODES = [
-  "a", "button", "div", "form", "h2", "h3", "img", "input", "label", "li", "nav", "ol", "p", "section", "span", "ul",
+  "a", "article", "aside", "button", "div", "footer", "form", "h1", "h2", "h3", "h4", "header", "img", "input", "label", "li", "main", "nav", "ol", "p", "section", "span", "ul",
 ] as const;
 
 type Node = (typeof NODES)[number];

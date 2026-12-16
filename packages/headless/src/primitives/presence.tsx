@@ -70,7 +70,9 @@ export function usePresence(present: boolean) {
     };
   }, [status, node]);
 
-  return { isPresent: status !== "unmounted", isExiting: status === "exiting", ref: setNode };
+  // `present` wins immediately: the element mounts in the same render it is asked for,
+  // so effects that run "on open" (focusing, measuring) can already see it.
+  return { isPresent: present || status !== "unmounted", isExiting: !present && status === "exiting", ref: setNode };
 }
 
 export interface PresenceProps {

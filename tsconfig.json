@@ -10,12 +10,20 @@
       ],
       "@kalidask/ark-headless": [
         "./packages/headless/src/index.ts"
+      ],
+      "@kalidask/ark-layout": [
+        "./packages/layout/src/index.ts"
+      ],
+      "@kalidask/ark-commerce": [
+        "./packages/commerce/src/index.ts"
       ]
     }
   },
   "include": [
     "packages/core/src",
     "packages/headless/src",
+    "packages/layout/src",
+    "packages/commerce/src",
     "vitest.setup.ts",
     "apps/playground/src"
   ]
