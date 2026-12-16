@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "paths": {
+      "@kalidask/ark-core": ["../../packages/core/src/index.ts"],
+      "@kalidask/ark-headless": ["../../packages/headless/src/index.ts"],
+      "@kalidask/ark-layout": ["../../packages/layout/src/index.ts"],
+      "@kalidask/ark-commerce": ["../../packages/commerce/src/index.ts"],
+      "@kalidask/ark-ui": ["../../packages/ui/src/index.ts"]
+    }
+  },
+  "include": ["src", ".storybook"]
+}

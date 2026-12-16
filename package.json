@@ -10,7 +10,9 @@
     "test:watch": "vitest",
     "typecheck": "tsc -p tsconfig.json",
     "playground": "pnpm --filter playground dev",
-    "gallery": "npx serve ."
+    "gallery": "npx serve .",
+    "storybook": "pnpm --filter storybook dev",
+    "build-storybook": "pnpm --filter storybook build"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "6.6.3",
