@@ -126,8 +126,9 @@
 .ark-btn--secondary:disabled { color: var(--ark-line); }
 .ark-btn__icon { display: inline-flex; }
 .ark-btn[data-loading] { cursor: progress; }
+/* opacity, not visibility: the label stays the button's accessible name while loading */
 .ark-btn[data-loading] .ark-btn__label,
-.ark-btn[data-loading] .ark-btn__icon { visibility: hidden; }
+.ark-btn[data-loading] .ark-btn__icon { opacity: 0; }
 .ark-btn__spinner {
   position: absolute;
   inset: 0;
@@ -196,7 +197,7 @@
 .ark-badge--solid.ark-badge--new { background: var(--ark-new); color: #fff; }
 .ark-badge--solid.ark-badge--member { background: var(--ark-member); color: #fff; }
 .ark-badge--solid.ark-badge--success { background: var(--ark-success); color: #fff; }
-.ark-badge--solid.ark-badge--muted { background: var(--ark-surface-2); color: var(--ark-muted); }
+.ark-badge--solid.ark-badge--muted { background: var(--ark-surface-2); color: var(--ark-ink); }
 
 /* ---------- Fields ---------- */
 .ark-field { display: grid; gap: 6px; }
@@ -371,7 +372,7 @@
 }
 .ark-size:hover { border-color: var(--ark-ink); }
 .ark-size[data-state="checked"] { border-color: var(--ark-ink); box-shadow: inset 0 0 0 1px var(--ark-ink); }
-.ark-size[data-unavailable] { background: var(--ark-surface); color: var(--ark-line); text-decoration: line-through; border-color: var(--ark-surface); }
+.ark-size[data-unavailable] { background: var(--ark-surface); color: var(--ark-muted); text-decoration: line-through; border-color: var(--ark-surface); }
 .ark-size[data-unavailable][data-state="checked"] { color: var(--ark-muted); border-color: var(--ark-ink); }
 .ark-size[aria-disabled="true"] { cursor: not-allowed; }
 .ark-picker--invalid .ark-sizes { outline: 1px solid var(--ark-sale); outline-offset: 4px; border-radius: var(--ark-radius-sm); }

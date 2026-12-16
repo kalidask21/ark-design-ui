@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Primitive, type PrimitivePropsWithRef, useComposedRefs, composeEventHandlers } from "@kalidask/ark-headless";
+import { Primitive, type PrimitivePropsWithRef, useComposedRefs, composeEventHandlers, getTabbables } from "@kalidask/ark-headless";
 
 interface CarouselCtx {
   viewport: HTMLDivElement | null;
@@ -83,7 +83,13 @@ export const CarouselRoot = React.forwardRef<HTMLElement, PrimitivePropsWithRef<
 export const CarouselViewport = React.forwardRef<HTMLDivElement, PrimitivePropsWithRef<"div">>(function CarouselViewport(props, ref) {
   const c = useCarouselCtx("Viewport");
   const refs = useComposedRefs(ref, c.setViewport);
-  return <Primitive.div data-part="viewport" {...props} ref={refs} />;
+  // Keyboard users scroll a region by focusing it. When the slides hold links or buttons,
+  // tabbing to those scrolls the row already, so only add a Tab stop when there are none.
+  const [needsTabStop, setNeedsTabStop] = React.useState(false);
+  React.useLayoutEffect(() => {
+    if (c.viewport) setNeedsTabStop(getTabbables(c.viewport).length === 0);
+  }, [c.viewport, c.slideCount]);
+  return <Primitive.div data-part="viewport" tabIndex={needsTabStop ? 0 : undefined} {...props} ref={refs} />;
 });
 
 export const CarouselSlide = React.forwardRef<HTMLDivElement, PrimitivePropsWithRef<"div"> & { index: number }>(function CarouselSlide({ index, ...props }, ref) {

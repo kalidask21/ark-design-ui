@@ -16,4 +16,4 @@ export { ProductGallery, useProductGallery, type ProductGalleryRootProps } from 
 export { Carousel, useCarousel } from "./carousel";
 export { CartProvider, useCart, useFreeShipping, type CartLine, type CartState, type CartEvent, type CartProviderProps } from "./cart";
 export { useProductFilters, type FacetDef, type SortDef, type FacetValue, type ActiveFilter, type UseProductFiltersOptions } from "./filters";
-export { ProductCard } from "./product-card";
+export { ProductCard, type ProductCardTitleProps } from "./product-card";

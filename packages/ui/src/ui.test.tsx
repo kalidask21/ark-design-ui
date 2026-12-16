@@ -156,6 +156,9 @@ describe("CartDrawer", () => {
     await user.click(screen.getByRole("button", { name: "Bag, 2 items" }));
     const dialog = screen.getByRole("dialog", { name: "Bag (2)" });
     expect(within(dialog).getByText("Pace tank")).toBeInTheDocument();
+    // The drawer's head and foot must not become extra page banner/contentinfo landmarks.
+    expect(within(dialog).queryByRole("banner")).toBeNull();
+    expect(within(dialog).queryByRole("contentinfo")).toBeNull();
     expect(within(dialog).getByRole("progressbar", { name: "Progress to free shipping" })).toHaveAttribute("aria-valuenow", "64");
     expect(dialog).toHaveTextContent("Add $54.00 more for free shipping.");
     await user.click(within(dialog).getByRole("button", { name: "Increase quantity" }));

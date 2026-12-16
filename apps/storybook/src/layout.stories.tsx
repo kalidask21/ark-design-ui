@@ -1,6 +1,6 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent, within, screen } from "storybook/test";
+import { expect, userEvent, within, screen, waitFor } from "storybook/test";
 import { SiteHeader, SiteFooter, IconButton, HeartIcon, CartProvider, CartDrawer } from "@kalidask/ark-ui";
 import { SideNav, FloatingMenu, BackToTop } from "@kalidask/ark-layout";
 import { NAV, FOOTER, Logo, lineImage, SAMPLE_LINES } from "./site";
@@ -30,7 +30,8 @@ export const Header: StoryObj<typeof SiteHeader> = {
     const women = c.getByRole("button", { name: "Women" });
     await userEvent.click(women);
     await expect(women).toHaveAttribute("aria-expanded", "true");
-    await expect(c.getByRole("link", { name: "Leggings" })).toBeVisible();
+    // The panel fades in; wait for it rather than asserting mid-animation.
+    await waitFor(() => expect(c.getByRole("link", { name: "Leggings" })).toBeVisible());
     await userEvent.keyboard("{Escape}");
     await expect(women).toHaveAttribute("aria-expanded", "false");
   },

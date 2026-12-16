@@ -30,10 +30,16 @@ export const ProductCardMedia = React.forwardRef<HTMLDivElement, PrimitivePropsW
   return <Primitive.div data-part="media" {...props} ref={ref} />;
 });
 
+export interface ProductCardTitleProps extends PrimitivePropsWithRef<"h3"> {
+  /** Heading level, so cards fit the page outline: 2 under the page h1, 3 under a section h2. Default 3. */
+  level?: 2 | 3 | 4;
+}
+
 /** The heading. Put <ProductCard.Link> inside it. */
-export const ProductCardTitle = React.forwardRef<HTMLHeadingElement, PrimitivePropsWithRef<"h3">>(function ProductCardTitle(props, ref) {
+export const ProductCardTitle = React.forwardRef<HTMLHeadingElement, ProductCardTitleProps>(function ProductCardTitle({ level = 3, ...props }, ref) {
   const c = useCard("Title");
-  return <Primitive.h3 id={c.titleId} data-part="title" {...props} ref={ref} />;
+  const H = level === 2 ? Primitive.h2 : level === 4 ? Primitive.h4 : Primitive.h3;
+  return <H id={c.titleId} data-part="title" {...props} ref={ref} />;
 });
 
 export const ProductCardLink = React.forwardRef<HTMLAnchorElement, PrimitivePropsWithRef<"a">>(function ProductCardLink(props, ref) {

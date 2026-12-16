@@ -119,6 +119,7 @@ function ListingPage() {
                 <ProductTile
                   key={p.id}
                   {...tileProps(p)}
+                  headingLevel={2}
                   favourite={favs.includes(p.id)}
                   onFavouriteChange={(on) => setFavs((f) => (on ? [...f, p.id] : f.filter((x) => x !== p.id)))}
                   onQuickAdd={() => cart.add({ id: `${p.id}-${p.colors[0]}-${p.sizes[1] ?? p.sizes[0]}`, title: p.title, variantTitle: `${p.colors[0]} / ${p.sizes[1] ?? p.sizes[0]}`, price: p.price, compareAt: p.compareAt, meta: { kind: p.kind, color: p.colors[0] } })}

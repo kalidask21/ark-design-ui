@@ -42,17 +42,17 @@ export function CartDrawer({ open, defaultOpen, onOpenChange, trigger, freeShipp
       <Sheet.Portal>
         <Sheet.Overlay className="ark-overlay" />
         <Sheet.Content side="right" className="ark-drawer">
-          <header className="ark-drawer__head">
+          <div className="ark-drawer__head">
             <Sheet.Title className="ark-drawer__title">
               {title}
-              {cart.count ? <span className="ark-drawer__count"> ({cart.count})</span> : null}
+              {cart.count ? <>{" "}<span className="ark-drawer__count">({cart.count})</span></> : null}
             </Sheet.Title>
             <Sheet.Close asChild>
               <IconButton label="Close bag">
                 <CloseIcon />
               </IconButton>
             </Sheet.Close>
-          </header>
+          </div>
           {cart.lines.length === 0 ? (
             <div className="ark-drawer__empty">
               <Sheet.Description>Your bag is empty. Items you add will show up here.</Sheet.Description>
@@ -85,7 +85,7 @@ export function CartDrawer({ open, defaultOpen, onOpenChange, trigger, freeShipp
                 ))}
               </ul>
               {footerExtra}
-              <footer className="ark-drawer__foot">
+              <div className="ark-drawer__foot">
                 <dl className="ark-summary">
                   {cart.savings > 0 ? (
                     <div className="ark-summary__row ark-summary__row--save">
@@ -102,7 +102,7 @@ export function CartDrawer({ open, defaultOpen, onOpenChange, trigger, freeShipp
                 <Button size="lg" fullWidth onClick={onCheckout}>
                   Checkout
                 </Button>
-              </footer>
+              </div>
             </>
           )}
         </Sheet.Content>

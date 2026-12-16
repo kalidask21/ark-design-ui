@@ -38,6 +38,8 @@ export interface ProductTileProps extends Omit<React.HTMLAttributes<HTMLElement>
   onQuickAdd?: () => void;
   /** Image aspect ratio, CSS value. Default "4 / 5". */
   ratio?: string;
+  /** Title heading level. Use 2 when tiles sit right under the page h1. Default 3. */
+  headingLevel?: 2 | 3 | 4;
 }
 
 /**
@@ -45,7 +47,7 @@ export interface ProductTileProps extends Omit<React.HTMLAttributes<HTMLElement>
  * preview the colour on hover, and favourite / quick add that don't open the product.
  */
 export const ProductTile = React.forwardRef<HTMLElement, ProductTileProps>(function ProductTile(props, ref) {
-  const { href, title, subtitle, image, hoverImage, price, compareAt, priceFrom, currency, highlight, tag, colors = [], maxDots = 4, favourite, onFavouriteChange, onQuickAdd, ratio = "4 / 5", className, style, ...rest } = props;
+  const { href, title, subtitle, image, hoverImage, price, compareAt, priceFrom, currency, highlight, tag, colors = [], maxDots = 4, favourite, onFavouriteChange, onQuickAdd, ratio = "4 / 5", headingLevel = 3, className, style, ...rest } = props;
   const [preview, setPreview] = React.useState<number | null>(null);
   const previewImage = preview != null ? colors[preview]?.image : undefined;
   const extra = colors.length - maxDots;
@@ -79,7 +81,7 @@ export const ProductTile = React.forwardRef<HTMLElement, ProductTileProps>(funct
             {highlight.label}
           </Badge>
         ) : null}
-        <ProductCard.Title className="ark-tile__title">
+        <ProductCard.Title level={headingLevel} className="ark-tile__title">
           <ProductCard.Link href={href}>{title}</ProductCard.Link>
         </ProductCard.Title>
         {subtitle ? <p className="ark-tile__subtitle">{subtitle}</p> : null}

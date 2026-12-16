@@ -184,11 +184,14 @@ describe("ChatWidget", () => {
   });
 
   it("counts replies that arrive while closed", async () => {
-    const slow: ChatAdapter = () => new Promise((r) => setTimeout(() => r("Done"), 20));
+    // The reply is released by the test after the panel closes, so timing can't make it land while open.
+    let release!: (text: string) => void;
+    const held: ChatAdapter = () => new Promise<string>((r) => (release = r));
     const user = userEvent.setup();
-    render(<ChatWidget adapter={slow} defaultOpen />);
+    render(<ChatWidget adapter={held} defaultOpen />);
     await user.type(screen.getByRole("textbox", { name: "Message" }), "Hi{Enter}");
     await user.click(screen.getByRole("button", { name: "Close chat" }));
+    act(() => release("Done"));
     await waitFor(() => expect(screen.getByRole("button", { name: "Chat with us, 1 new message" })).toBeInTheDocument());
   });
 
