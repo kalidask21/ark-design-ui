@@ -1,0 +1,29 @@
+{
+  "name": "storybook",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "storybook dev -p 6006",
+    "build": "storybook build -o storybook-static",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@kalidask/ark-commerce": "workspace:*",
+    "@kalidask/ark-headless": "workspace:*",
+    "@kalidask/ark-layout": "workspace:*",
+    "@kalidask/ark-ui": "workspace:*",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "11.0.7",
+    "@storybook/addon-docs": "11.0.7",
+    "@storybook/react-vite": "11.0.7",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "5.2.0",
+    "storybook": "11.0.7",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}

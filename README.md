@@ -14,12 +14,26 @@ Design tokens and React components based on [shadcn/ui](https://ui.shadcn.com) â
 packages/
   core/       @kalidask/ark-core      framework-free logic: mergeProps, focus helpers, layer stack, store
   headless/   @kalidask/ark-headless  unstyled accessible React primitives (see its README)
-  ui/         @kalidask/ark-ui        styled components; legacy/ holds the current window.ArkUI bundle
+  layout/     @kalidask/ark-layout    unstyled site structure: header, mega menu, mobile nav, footer
+  commerce/   @kalidask/ark-commerce  unstyled commerce: variants, price, gallery, carousel, cart, filters
+  ui/         @kalidask/ark-ui        styled retail components + styles.css; legacy/ holds the older window.ArkUI bundle
+apps/
+  playground/ headless primitives demo (pnpm playground)
+  storybook/  every component, pattern pages, interaction + a11y tests (pnpm storybook)
   tokens/     @kalidask/ark-tokens    tokens.json + tokens.css (light/dark)
 docs/
   index.html  live component gallery with a theme toggle
   design-guidelines.md, components/<Name>/
 ```
+
+## Storybook
+
+```bash
+pnpm storybook          # http://localhost:6006
+pnpm build-storybook    # static build in apps/storybook/storybook-static
+```
+
+Every component has stories with controls, a play test (Interactions panel) and an axe check (Accessibility panel). **Patterns** shows full home, listing and product pages built only from the library.
 
 ## Develop
 

@@ -1,0 +1,78 @@
+/* Story-only layout helpers. Nothing here ships in @kalidask/ark-ui. */
+body { margin: 0; }
+.sb-canvas { min-height: 100%; }
+.sb-canvas[data-layout="padded"] { padding: 8px; }
+.sb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.sb-stack { display: grid; gap: 16px; }
+.sb-narrow { max-width: 420px; }
+.sb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 32px 12px; }
+.sb-grid--3 { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.sb-on-surface { padding: 24px; background: var(--ark-surface); }
+.sb-label { margin: 0 0 8px; color: var(--ark-muted); font-size: 13px; }
+.sb-logo { font: 700 30px/1 var(--ark-font); font-stretch: 75%; letter-spacing: -0.03em; }
+.sb-page > * { min-width: 0; }
+.sb-page { display: grid; gap: clamp(48px, 6vw, 96px); padding-bottom: 64px; }
+.sb-section { padding: 0 clamp(16px, 3vw, 40px); }
+.sb-section-title { margin: 0 0 20px; font: 500 var(--ark-text-xl) / 1.2 var(--ark-font); }
+
+/* foundations */
+.sb-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+.sb-swatch { display: grid; gap: 8px; font-size: 13px; }
+.sb-swatch span:first-child { height: 72px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1); }
+.sb-swatch code { color: var(--ark-muted); font-size: 12px; }
+.sb-type { display: grid; gap: 20px; }
+.sb-type__row { display: grid; grid-template-columns: 140px 1fr; align-items: baseline; gap: 24px; border-bottom: 1px solid var(--ark-surface-2); padding-bottom: 16px; }
+.sb-type__row > span:first-child { color: var(--ark-muted); font-size: 13px; }
+
+/* listing + product patterns */
+.sb-plp { display: grid; grid-template-columns: 260px 1fr; gap: 40px; padding: 0 clamp(16px, 3vw, 40px); }
+.sb-plp__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 24px clamp(16px, 3vw, 40px); }
+.sb-plp__title { margin: 0; font: 500 var(--ark-text-2xl) / 1.1 var(--ark-font); }
+.sb-plp__title span { color: var(--ark-muted); font-weight: 400; font-size: var(--ark-text-lg); }
+.sb-plp__tools { display: flex; align-items: center; gap: 12px; }
+.sb-plp__tools .ark-field { min-width: 200px; }
+.sb-plp__results { display: grid; gap: 20px; align-content: start; }
+.sb-plp__empty { display: grid; gap: 16px; justify-items: start; padding: 48px 0; }
+.sb-plp__empty p { margin: 0; color: var(--ark-muted); }
+.sb-plp__mobile-filter { display: none; }
+@media (max-width: 860px) {
+  .sb-plp { grid-template-columns: 1fr; }
+  .sb-plp__rail { display: none; }
+  .sb-plp__mobile-filter { display: inline-flex; }
+}
+.sb-filter-sheet { padding: 0 24px 24px; overflow-y: auto; flex: 1; }
+
+.sb-pdp { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 64px); padding: 24px clamp(16px, 3vw, 40px) 0; align-items: start; }
+.sb-pdp__buy { position: sticky; top: 88px; display: grid; gap: 24px; }
+.sb-pdp__title { margin: 0; font: 500 var(--ark-text-2xl) / 1.15 var(--ark-font); }
+.sb-pdp__subtitle { margin: 4px 0 0; color: var(--ark-muted); }
+.sb-pdp__cta { display: grid; gap: 12px; }
+.sb-pdp__stock { margin: 0; color: var(--ark-sale); font-size: var(--ark-text-sm); }
+@media (max-width: 860px) {
+  .sb-pdp { grid-template-columns: 1fr; }
+  .sb-pdp__buy { position: static; }
+}
+
+.sb-categories { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 720px) {
+  .sb-categories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Garments sit in the right two-thirds so the headline has clear ground on the left. */
+.sb-hero-scene { width: 100%; height: 100%; display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; padding-left: 38%; box-sizing: border-box; }
+@media (max-width: 720px) {
+  .sb-hero-scene { padding: 4% 6% 66%; align-items: start; }
+}
+.sb-split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 clamp(16px, 3vw, 40px); }
+@media (max-width: 720px) {
+  .sb-split { grid-template-columns: 1fr; }
+}
+
+/* headless demos: deliberately plain, to show behaviour without the skin */
+.sb-plain button, .sb-plain [role="tab"] { font: inherit; padding: 6px 12px; border: 1px solid #999; background: #fff; color: #000; border-radius: 4px; }
+.sb-plain [aria-checked="true"], .sb-plain [aria-selected="true"] { background: #000; color: #fff; }
+.sb-plain [data-unavailable] { text-decoration: line-through; opacity: .6; }
+.sb-plain .sb-row { gap: 6px; }
+.sb-plain-viewport { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; width: 360px; }
+.sb-plain-viewport > * { flex: 0 0 160px; height: 100px; display: grid; place-items: center; background: #eee; scroll-snap-align: start; }
+.sb-plain-sheet { position: fixed; top: 0; right: 0; bottom: 0; width: 320px; padding: 24px; background: #fff; color: #000; z-index: 51; box-shadow: -4px 0 24px rgb(0 0 0 / .2); }
+.sb-plain-overlay { position: fixed; inset: 0; background: rgb(0 0 0 / .4); z-index: 50; }
