@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Any page with the chat dropped in</title>
+    <!-- Deliberately hostile page styles: the widget lives in a Shadow DOM, so none of this reaches it. -->
+    <style>
+      * { font-family: Georgia, serif !important; }
+      body { margin: 0; padding: 48px 24px; background: #fbfaf7; color: #222; line-height: 1.6; }
+      main { max-width: 680px; margin: 0 auto; }
+      button { background: hotpink; border-radius: 0; }
+      div { border: 1px dashed transparent; }
+      pre { background: #eee; padding: 12px; overflow-x: auto; font: 13px/1.5 monospace !important; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>A page that knows nothing about React</h1>
+      <p>This is a plain HTML page. The chat button in the corner came from one script tag. Drag it to the other side, tap the mic to talk, or type.</p>
+      <p>The page's own CSS tries to make every button pink and every font Georgia. The widget is unaffected because it renders in a Shadow DOM.</p>
+      <pre>&lt;script src="ark-chat.js"
+  data-title="Ask us anything"
+  data-suggestions="Which size should I get?|When will my order arrive?|How do returns work?"
+  defer&gt;&lt;/script&gt;</pre>
+      <p><button type="button" onclick="ArkChat.instance().open()">Open the chat from page code</button></p>
+    </main>
+    <script
+      src="../dist-embed/ark-chat.js"
+      data-title="Ask us anything"
+      data-subtitle="Usually replies in seconds"
+      data-greeting="Hi! I can help with sizing, orders, shipping and returns."
+      data-suggestions="Which size should I get?|When will my order arrive?|How do returns work?"
+      data-disclaimer="Automated assistant. Ask for a person any time."
+      data-theme="auto"
+      defer
+    ></script>
+    <script>
+      // demo.html#open opens the chat on load.
+      addEventListener("load", () => location.hash === "#open" && ArkChat.instance()?.open());
+    </script>
+  </body>
+</html>

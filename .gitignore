@@ -4,3 +4,4 @@ dist/
 dist-types/
 *.tsbuildinfo
 storybook-static/
+dist-embed/

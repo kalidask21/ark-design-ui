@@ -1,5 +1,7 @@
 import * as React from "react";
-import { SiteHeader, SiteFooter, CartDrawer, CartProvider, IconButton, HeartIcon, type NavEntry, type CartLine } from "@kalidask/ark-ui";
+import { SiteHeader, SiteFooter, CartDrawer, CartProvider, IconButton, HeartIcon, ChatWidget, createDemoAdapter, type NavEntry, type CartLine } from "@kalidask/ark-ui";
+
+const chatAdapter = createDemoAdapter();
 import { ProductArt, COLORS, product, type ArtKind } from "./fixtures";
 
 export const NAV: NavEntry[] = [
@@ -69,6 +71,7 @@ export function StoreShell({ children, lines = [] as CartLine[] }: { children: R
         }}
         legal={<><span>© 2026 Ark Movement, Inc.</span><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#cookies">Cookie settings</a></>}
       />
+      <ChatWidget adapter={chatAdapter} title="Ask us anything" subtitle="Usually replies in seconds" suggestions={["Which size should I get?", "How do returns work?"]} />
     </CartProvider>
   );
 }

@@ -29,6 +29,26 @@ Every colour, size and radius is a CSS variable (`--ark-ink`, `--ark-paper`, `--
 
 Prices are integers in minor units: `9800` is $98.00. That keeps cart totals exact.
 
+## Floating chat on any website
+
+`ChatWidget` is a React component. For any other page (WordPress, Shopify themes, plain HTML), build the one-file embed and add a script tag:
+
+```bash
+pnpm --filter @kalidask/ark-ui build:embed   # → packages/ui/dist-embed/ark-chat.js
+```
+
+```html
+<script src="/ark-chat.js"
+  data-endpoint="/api/chat"
+  data-title="Ask us anything"
+  data-suggestions="Which size should I get?|How do returns work?"
+  data-theme="auto"
+  data-accent="#0b5fff"
+  defer></script>
+```
+
+It renders in a Shadow DOM, so the page's CSS can't touch it. `data-endpoint` receives `POST { messages: [{ role, content }] }` and can answer with JSON (`{ "reply": "…" }`), plain-text chunks or server-sent events. Keep any AI API keys on that server. Without `data-endpoint` the widget runs demo replies. `ArkChat.instance().open()` opens it from page code, and `data-manual` plus `ArkChat.mount({...})` gives full control.
+
 ## What's in Storybook
 
 - **Foundations**: colour tokens and the type scale.

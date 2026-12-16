@@ -25,3 +25,4 @@ export { SiteHeader, SiteFooter, type SiteHeaderProps, type SiteFooterProps, typ
 export { CartDrawer, type CartDrawerProps } from "./cart-drawer";
 // Behaviour and state come straight from the headless packages.
 export { VariantPicker, useVariantSelection, CartProvider, useCart, useProductFilters, formatMoney, type CartLine, type ProductOption, type ProductVariant } from "@kalidask/ark-commerce";
+export * from "./chat";
