@@ -13,6 +13,7 @@ export default defineConfig({
       "@kalidask/ark-headless": fileURLToPath(new URL("./packages/headless/src/index.ts", import.meta.url)),
       "@kalidask/ark-layout": fileURLToPath(new URL("./packages/layout/src/index.ts", import.meta.url)),
       "@kalidask/ark-ui": fileURLToPath(new URL("./packages/ui/src/index.ts", import.meta.url)),
+      "@kalidask/ark-retaillens": fileURLToPath(new URL("./packages/retaillens/src/index.ts", import.meta.url)),
       "@kalidask/ark-commerce": fileURLToPath(new URL("./packages/commerce/src/index.ts", import.meta.url)),
     },
   },

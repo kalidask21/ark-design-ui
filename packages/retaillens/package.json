@@ -1,0 +1,37 @@
+{
+  "name": "@kalidask/ark-retaillens",
+  "version": "0.1.0",
+  "description": "RetailLens catalog UI on ark-design-ui conventions: retailer themes, product card, search, filters, chat and preferences.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "src/styles.css"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./styles.css": "./src/styles.css"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean --external react --external react-dom",
+    "vendor": "pnpm build && pnpm pack --pack-destination ../../../app.retaillense.ai/retaillens-web/vendor"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}

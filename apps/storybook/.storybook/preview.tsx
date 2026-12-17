@@ -9,8 +9,12 @@ const preview: Preview = {
       description: "Colour theme",
       toolbar: { title: "Theme", icon: "contrast", items: [{ value: "light", title: "Light" }, { value: "dark", title: "Dark" }], dynamicTitle: true },
     },
+    retailer: {
+      description: "RetailLens retailer theme",
+      toolbar: { title: "Retailer", icon: "paintbrush", items: ["walmart", "amazon", "target"], dynamicTitle: true },
+    },
   },
-  initialGlobals: { theme: "light" },
+  initialGlobals: { theme: "light", retailer: "walmart" },
   decorators: [
     (Story, ctx) => {
       const theme = ctx.globals.theme ?? "light";
@@ -29,7 +33,7 @@ const preview: Preview = {
     controls: { matchers: { color: /(background|color|swatch)$/i } },
     a11y: { test: "error" },
     options: {
-      storySort: { order: ["Introduction", "Foundations", "Components", ["Actions", "Forms", "Commerce", "Merchandising", "Overlays"], "Patterns", "Layout", "Headless"] },
+      storySort: { order: ["Introduction", "Foundations", "Components", ["Actions", "Forms", "Commerce", "Merchandising", "Overlays"], "Patterns", "Layout", "Headless", "RetailLens"] },
     },
   },
   tags: ["autodocs"],

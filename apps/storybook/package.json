@@ -12,6 +12,7 @@
     "@kalidask/ark-headless": "workspace:*",
     "@kalidask/ark-layout": "workspace:*",
     "@kalidask/ark-ui": "workspace:*",
+    "@kalidask/ark-retaillens": "workspace:*",
     "react": "18.3.1",
     "react-dom": "18.3.1"
   },

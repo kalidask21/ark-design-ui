@@ -17,6 +17,7 @@ packages/
   layout/     @kalidask/ark-layout    unstyled site structure: header, mega menu, mobile nav, footer
   commerce/   @kalidask/ark-commerce  unstyled commerce: variants, price, gallery, carousel, cart, filters
   ui/         @kalidask/ark-ui        styled retail components + styles.css; legacy/ holds the older window.ArkUI bundle
+  retaillens/ @kalidask/ark-retaillens RetailLens catalog UI: retailer themes, product card, search, filters, chat, preferences
 apps/
   playground/ headless primitives demo (pnpm playground)
   storybook/  every component, pattern pages, interaction + a11y tests (pnpm storybook)

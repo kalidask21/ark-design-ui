@@ -7,7 +7,8 @@
       "@kalidask/ark-headless": ["../../packages/headless/src/index.ts"],
       "@kalidask/ark-layout": ["../../packages/layout/src/index.ts"],
       "@kalidask/ark-commerce": ["../../packages/commerce/src/index.ts"],
-      "@kalidask/ark-ui": ["../../packages/ui/src/index.ts"]
+      "@kalidask/ark-ui": ["../../packages/ui/src/index.ts"],
+      "@kalidask/ark-retaillens": ["../../packages/retaillens/src/index.ts"]
     }
   },
   "include": ["src", ".storybook"]

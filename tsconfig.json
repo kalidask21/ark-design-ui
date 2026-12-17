@@ -19,6 +19,9 @@
       ],
       "@kalidask/ark-ui": [
         "./packages/ui/src/index.ts"
+      ],
+      "@kalidask/ark-retaillens": [
+        "./packages/retaillens/src/index.ts"
       ]
     }
   },
@@ -28,6 +31,7 @@
     "packages/layout/src",
     "packages/commerce/src",
     "packages/ui/src",
+    "packages/retaillens/src",
     "packages/ui/embed",
     "vitest.setup.ts",
     "apps/playground/src"
